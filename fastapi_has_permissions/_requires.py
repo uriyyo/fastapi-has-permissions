@@ -27,7 +27,7 @@ class RequiresResolver[R](MakeDataclass):
         return self.__lazy_depends__(methods)
 
     async def __call__(self) -> R:
-        await resolve(self.requirement)
+        await resolve(cast("Any", self.requirement))  # ty 1.2 does not match a union against the overloads
 
         return cast("R", await resolve(self.resource_dep))
 
